@@ -1,0 +1,12 @@
+# Dependencies (installed on EAS servers)
+node_modules
+
+# Expo cache
+.expo
+
+# Git
+.git
+
+# Build artifacts
+credentials
+*.md

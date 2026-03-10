@@ -31,7 +31,23 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# Build artifacts
+*.apk
+
+# Video demo
+video-demo/
+
+# Generated docs
+PITCH-DECK.pdf
+DESIGN.md
+PLAN.md
+PITCH-DECK.md
+
+# Scripts (API keys / generation tools)
+scripts/
 
 # typescript
 *.tsbuildinfo
