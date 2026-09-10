@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 import { useFonts, Bangers_400Regular } from '@expo-google-fonts/bangers';
 import { Inter_400Regular, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from '@expo-google-fonts/inter';
 import * as SplashScreen from 'expo-splash-screen';
-import { View } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { AppProvider } from './context/AppContext';
 import { colors } from './utils/colors';
 import HomeScreen from './screens/HomeScreen';
@@ -104,6 +104,40 @@ export default function AppMain() {
           </Stack.Navigator>
         </NavigationContainer>
       </AppProvider>
+      {Platform.OS === 'web' && (
+        <View style={styles.webFooter} pointerEvents="box-none">
+          <Text style={styles.webFooterText}>Built by </Text>
+          <Text
+            style={[styles.webFooterText, styles.webFooterLink]}
+            {...({ href: 'https://x.com/faruukku', hrefAttrs: { target: '_blank', rel: 'noopener noreferrer' } } as any)}
+          >
+            @faruukku
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
+
+// Web-only footer credit. Sits inside the bottom tab bar's safe-area padding
+// (right corner) so it never covers the tab icons or labels.
+const styles = StyleSheet.create({
+  webFooter: {
+    position: 'absolute',
+    right: 12,
+    bottom: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    zIndex: 60,
+  },
+  webFooterText: {
+    fontSize: 10,
+    fontFamily: 'Inter_400Regular',
+    color: colors.textMuted,
+    letterSpacing: 0.3,
+  },
+  webFooterLink: {
+    color: colors.primary,
+    fontFamily: 'Inter_600SemiBold',
+  },
+});
